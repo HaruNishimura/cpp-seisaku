@@ -1,7 +1,67 @@
 #include <iostream>
+#include <fstream>
+#include <string>
 
 using namespace std;
 
+//usage表示
+void print_usage() {
+    cerr << "usage: wordstat FILE [-n N]" << endl;;
+}
+
 int main(int argc, char* argv[]) {
-    for(int i = 0; i < argc; i++) cout << argv[i] << endl;
+    //出現数何位まで表示するか
+    int N = 10;
+    //入力ファイルが幾つ存在するか。
+    int file_cnt = 0;
+    //入力ファイルの名前
+    string file_name = "";
+    //オプションが幾つ存在するか。
+    int option_cnt = 0;
+    //正しい入力であるか
+    bool is_usage = true;
+    //全てのargを走査。
+    for(int i = 1; i < argc; i++){
+        string arg = argv[i];
+        //オプションであるかどうかを調べる。
+        if(arg[0] == '-'){
+            //オプションが-nなら有効なオプションとして受け付ける。
+            if(arg == "-n" && i+1 < argc && option_cnt < 1){
+                try{
+                    N = stoi(string(argv[++i]));
+                }catch(exception& e){
+                    cerr << argv[i] << "は無効な数字です。" << endl;
+                    return 1;
+                }
+                option_cnt++;
+            }
+            else {
+                is_usage = false;
+                break;
+            }
+        }else{
+            //オプションでないなら、ファイルとして扱う。
+            file_cnt++;
+            file_name = arg;
+        }
+    }
+    //ファイルを開く、できなかったらエラー
+    ifstream fin(file_name);
+    if(!fin) {
+        cerr << "error: cannot open: " << file_name << endl;
+        return 1;
+    }
+    if(!is_usage || file_cnt != 1){
+        print_usage();
+        return 1;
+    }
+
+    //文字を１文字ずつ表示
+    char c;
+    while(fin.get(c)){
+        cout << c;
+    }
+    cout << endl;
+
+    return 0;
 }
