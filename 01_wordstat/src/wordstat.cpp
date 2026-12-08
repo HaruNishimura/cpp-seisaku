@@ -45,14 +45,15 @@ int main(int argc, char* argv[]) {
             file_name = arg;
         }
     }
+    //入力ファイルが一つで、Usegeを満たしているか判定する。
+    if(!is_usage || file_cnt != 1){
+        print_usage();
+        return 1;
+    }
     //ファイルを開く、できなかったらエラー
     ifstream fin(file_name);
     if(!fin) {
         cerr << "error: cannot open: " << file_name << endl;
-        return 1;
-    }
-    if(!is_usage || file_cnt != 1){
-        print_usage();
         return 1;
     }
 
