@@ -1,6 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <map>
+#include <vector>
 
 using namespace std;
 
@@ -31,6 +33,7 @@ int main(int argc, char* argv[]) {
                     N = stoi(string(argv[++i]));
                 }catch(exception& e){
                     cerr << argv[i] << "は無効な数字です。" << endl;
+                    print_usage();
                     return 1;
                 }
                 option_cnt++;
