@@ -62,7 +62,7 @@ int main(int argc, char* argv[]) {
     //ファイルを開く、できなかったらエラー
     ifstream fin(file_name);
     if(!fin) {
-        cerr << "error: cannot open: " << file_name << endl;
+        cerr << "error: cannot open " << file_name << endl;
         return 1;
     }
 
