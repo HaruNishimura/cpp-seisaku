@@ -30,12 +30,16 @@ int main(int argc, char* argv[]) {
             //オプションが-nなら有効なオプションとして受け付ける。
             if(arg == "-n" && i+1 < argc && option_cnt < 1){
                 try{
-                    N = stoi(string(argv[++i]));
+                    size_t pos;
+                    string next_arg = argv[++i];
+                    N = stoi(next_arg,&pos);
+                    //読めた文字数と、引数の文字数が一致しない場合、無効な値である。
+                    if(next_arg.size() != pos) throw invalid_argument("無効な値を含んでいます。");
                     //Nが１より小さい場合は無効な値とする。
                     if(N < 1) throw invalid_argument("1以上の値を入力してください");
                     option_cnt++;
                 }catch(exception& e){
-                    cerr << argv[i] << "は無効な数字です。" << endl;
+                    //cerr << e.what() << endl;
                     print_usage();
                     return 1;
                 }
