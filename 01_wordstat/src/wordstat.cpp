@@ -31,12 +31,14 @@ int main(int argc, char* argv[]) {
             if(arg == "-n" && i+1 < argc && option_cnt < 1){
                 try{
                     N = stoi(string(argv[++i]));
+                    //Nが１より小さい場合は無効な値とする。
+                    if(N < 1) throw invalid_argument("1以上の値を入力してください");
+                    option_cnt++;
                 }catch(exception& e){
                     cerr << argv[i] << "は無効な数字です。" << endl;
                     print_usage();
                     return 1;
                 }
-                option_cnt++;
             }
             else {
                 is_usage = false;
