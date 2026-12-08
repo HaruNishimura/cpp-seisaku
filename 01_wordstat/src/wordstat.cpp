@@ -66,12 +66,18 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    //文字を１文字ずつ表示
+    //文字数と、行数をカウントする。
+    //行数は最低で１行から
+    int chars = 0, lines = 0;
+    //tempの文字
     char c;
     while(fin.get(c)){
-        cout << c;
+        chars++;
+        //改行なら行数をカウント
+        if(c == '\n') lines++;
     }
-    cout << endl;
+    cout << "lines: " << lines << endl;
+    cout << "chars: " << chars << endl;
 
     return 0;
 }
