@@ -67,7 +67,6 @@ int main(int argc, char* argv[]) {
     }
 
     //文字数と、行数をカウントする。
-    //行数は最低で１行から
     int chars = 0, lines = 0;
     //tempの文字
     char c;
