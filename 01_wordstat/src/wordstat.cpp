@@ -12,8 +12,6 @@ void print_usage() {
 }
 //入力ちが正しいか判定する関数
 bool parse_args(int argc, char* argv[], string& file_name, int& n){
-    //最終的な出力
-    bool is_usage = true;
     //出現数何位まで表示するか(初期値 = 10)
     int _N = 10;
     //入力ファイルが幾つ存在するか。
