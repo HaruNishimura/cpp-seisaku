@@ -10,52 +10,64 @@ using namespace std;
 void print_usage() {
     cerr << "usage: wordstat FILE [-n N]" << endl;;
 }
-
-int main(int argc, char* argv[]) {
-    //出現数何位まで表示するか
-    int N = 10;
+//入力ちが正しいか判定する関数
+bool parse_args(int argc, char* argv[], string& file_name, int& n){
+    //最終的な出力
+    bool is_usage = true;
+    //出現数何位まで表示するか(初期値 = 10)
+    int _N = 10;
     //入力ファイルが幾つ存在するか。
     int file_cnt = 0;
-    //入力ファイルの名前
-    string file_name = "";
     //オプションが幾つ存在するか。
     int option_cnt = 0;
-    //正しい入力であるか
-    bool is_usage = true;
-    //全てのargを走査。
+    //ファイル名
+    string _file_name;
+    //全ての引数を走査
     for(int i = 1; i < argc; i++){
+        //入力をstringで受け取る。
         string arg = argv[i];
-        //オプションであるかどうかを調べる。
+        //オプションであるかどうかを判定。
         if(arg[0] == '-'){
-            //オプションが-nなら有効なオプションとして受け付ける。
-            if(arg == "-n" && i+1 < argc && option_cnt < 1){
+            //もし-nなら、有効な設定なので、次の引数を値として読み込む
+            if(i+1 < argc && arg == "-n"){
+                //i+1を数値に変換する。数字でない場合にエラーが発生する。
                 try{
-                    size_t pos;
                     string next_arg = argv[++i];
-                    N = stoi(next_arg,&pos);
-                    //読めた文字数と、引数の文字数が一致しない場合、無効な値である。
-                    if(next_arg.size() != pos) throw invalid_argument("無効な値を含んでいます。");
-                    //Nが１より小さい場合は無効な値とする。
-                    if(N < 1) throw invalid_argument("1以上の値を入力してください");
+                    size_t pos;
+                    _N = stoi(next_arg,&pos);
+                    //文字などを含んでいる場合は例外をなげる。
+                    if(pos != next_arg.size()) throw invalid_argument("無効な値を含んだ引数です。");
+                    //Nが１以下の場合も例外
+                    if(_N < 1) throw invalid_argument("無効な値です。");
+                    //オプションの数をカウント
                     option_cnt++;
                 }catch(exception& e){
-                    //cerr << e.what() << endl;
-                    print_usage();
-                    return 1;
+                    return false;
                 }
-            }
-            else {
-                is_usage = false;
-                break;
-            }
-        }else{
-            //オプションでないなら、ファイルとして扱う。
+            }else return false;
+            
+        }
+        //オプションでないなら、ファイル名として扱う。
+        else{
+            _file_name = arg;
             file_cnt++;
-            file_name = arg;
         }
     }
-    //入力ファイルが一つで、Usegeを満たしているか判定する。
-    if(!is_usage || file_cnt != 1){
+    //入力ファイルが一つで、オプションが１以下か
+    if(file_cnt == 1 && option_cnt <= 1){
+        file_name = _file_name;
+        n = _N;
+        return true;
+    }else{
+        return false;
+    }
+}
+
+int main(int argc, char* argv[]) {
+    int N = 10;
+    string file_name;
+
+    if(!parse_args(argc,argv,file_name,N)) {
         print_usage();
         return 1;
     }
