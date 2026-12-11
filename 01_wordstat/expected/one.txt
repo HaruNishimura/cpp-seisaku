@@ -1,2 +1,3 @@
 lines: 0
 chars: 5
+words: 1

@@ -66,17 +66,37 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    //文字数と、行数をカウントする。
-    int chars = 0, lines = 0;
+    //文字数と、行数、単語数をカウントする。
+    int chars = 0, lines = 0, words = 0;
     //tempの文字
     char c;
+    //tempの単語
+    string word;
+    //単語の出現回数記録map
+    map<string,int> dict;
     while(fin.get(c)){
         chars++;
         //改行なら行数をカウント
         if(c == '\n') lines++;
+        //小文字なら、そのまま、単語に足す
+        if('a' <= c && c <= 'z') word += c;
+        //大文字なら小文字に変換して、足す
+        //'A'と'a'コードの差を足すことで、大文字を小文字に変換できる。
+        else if('A' <= c && c <= 'Z') word += c + ('A' - 'a');
+        //どちらでもなくかつwordが空でない、現在の単語を辞書に登録して、wordをクリア
+        else if(word.size() > 0) {
+            dict[word]++;
+            words++;
+            word = "";
+        }
+    }
+    if(word.size() > 0){
+        dict[word]++;
+        words++;
+        word = "";    
     }
     cout << "lines: " << lines << endl;
     cout << "chars: " << chars << endl;
-
+    cout << "words: " << words << endl;
     return 0;
 }
