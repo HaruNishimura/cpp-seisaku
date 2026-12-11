@@ -82,7 +82,7 @@ int main(int argc, char* argv[]) {
         if('a' <= c && c <= 'z') word += c;
         //大文字なら小文字に変換して、足す
         //'A'と'a'コードの差を足すことで、大文字を小文字に変換できる。
-        else if('A' <= c && c <= 'Z') word += c + ('A' - 'a');
+        else if('A' <= c && c <= 'Z') word += c + ('a' - 'A');
         //どちらでもなくかつwordが空でない、現在の単語を辞書に登録して、wordをクリア
         else if(word.size() > 0) {
             dict[word]++;
