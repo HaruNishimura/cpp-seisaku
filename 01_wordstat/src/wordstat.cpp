@@ -61,6 +61,55 @@ bool parse_args(int argc, char* argv[], string& file_name, int& n){
     }
 }
 
+//文字数、単語数、行数などを持つ構造体
+struct Stats
+{
+    /* data */
+    int lines = 0;
+    int chras = 0;
+    int words = 0;
+    map<string,int> freq;
+};
+
+//Statsをカウントする。関数。
+Stats count_file(ifstream& fin){
+    //集計データを定義
+    int lines = 0;
+    int chras = 0;
+    int words = 0;
+    map<string,int> freq;
+
+    //temp文字
+    char c;
+    string word;
+
+    //単語を確定する処理
+    auto word_register = [&word,&freq,&words]{
+        if(word.size() > 0){
+            words++;
+            freq[word]++;
+            word = "";
+        }
+    };
+
+    //単語を確定する処理
+    while(fin.get(c)){
+        chras++;
+        //改行文字なら、行数加算
+        if(c == '\n') lines++;
+        //小文字ならそのまま加算。
+        if('a' <= c && c <= 'z') word += c;
+        //大文字なら変換して加算
+        else if('A' <= c && c <= 'Z') word += c+('a'-'A');
+        //アルファベット以外なら現在のwordで文字を確定
+        else word_register();
+    }
+    //未登録のwordがあれば登録
+    word_register();
+    //構造体を作って返す。
+    return {lines,chras,words,freq};
+}
+
 int main(int argc, char* argv[]) {
     int N = 10;
     string file_name;
@@ -76,37 +125,10 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    //文字数と、行数、単語数をカウントする。
-    int chars = 0, lines = 0, words = 0;
-    //tempの文字
-    char c;
-    //tempの単語
-    string word;
-    //単語の出現回数記録map
-    map<string,int> dict;
-    while(fin.get(c)){
-        chars++;
-        //改行なら行数をカウント
-        if(c == '\n') lines++;
-        //小文字なら、そのまま、単語に足す
-        if('a' <= c && c <= 'z') word += c;
-        //大文字なら小文字に変換して、足す
-        //'A'と'a'コードの差を足すことで、大文字を小文字に変換できる。
-        else if('A' <= c && c <= 'Z') word += c + ('a' - 'A');
-        //どちらでもなくかつwordが空でない、現在の単語を辞書に登録して、wordをクリア
-        else if(word.size() > 0) {
-            dict[word]++;
-            words++;
-            word = "";
-        }
-    }
-    if(word.size() > 0){
-        dict[word]++;
-        words++;
-        word = "";    
-    }
-    cout << "lines: " << lines << endl;
-    cout << "chars: " << chars << endl;
-    cout << "words: " << words << endl;
+    Stats result = count_file(fin);
+
+    cout << "lines: " << result.lines << endl;
+    cout << "chars: " << result.chras << endl;
+    cout << "words: " << result.words << endl;
     return 0;
 }
