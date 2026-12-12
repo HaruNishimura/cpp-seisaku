@@ -10,7 +10,7 @@ using namespace std;
 void print_usage() {
     cerr << "usage: wordstat FILE [-n N]" << endl;;
 }
-//入力ちが正しいか判定する関数
+//入力値が正しいか判定する関数
 bool parse_args(int argc, char* argv[], string& file_name, int& n){
     //出現数何位まで表示するか(初期値 = 10)
     int parsed_n = 10;
@@ -64,19 +64,18 @@ bool parse_args(int argc, char* argv[], string& file_name, int& n){
 //文字数、単語数、行数などを持つ構造体
 struct Stats
 {
-    /* data */
-    int lines = 0;
-    int chras = 0;
-    int words = 0;
+    long long lines = 0;
+    long long chras = 0;
+    long long words = 0;
     map<string,int> freq;
 };
 
 //Statsをカウントする。関数。
 Stats count_file(ifstream& fin){
     //集計データを定義
-    int lines = 0;
-    int chras = 0;
-    int words = 0;
+    long long lines = 0;
+    long long chras = 0;
+    long long words = 0;
     map<string,int> freq;
 
     //temp文字
@@ -92,7 +91,6 @@ Stats count_file(ifstream& fin){
         }
     };
 
-    //単語を確定する処理
     while(fin.get(c)){
         chras++;
         //改行文字なら、行数加算
