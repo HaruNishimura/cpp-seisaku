@@ -127,7 +127,7 @@ vector<pair<string, int>> top_word(const map<string, int>&freq, int n){
     });
     //上位N個分をリザルトコンテナに入れて返す
     vector<pair<string,int>> result;
-    for(int i = 0; i < n && i < temp_v.size(); i++){
+    for(size_t i = 0; i < n && i < temp_v.size(); i++){
         result.push_back(temp_v[i]);
     }
     return result;
