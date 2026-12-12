@@ -117,7 +117,7 @@ vector<pair<string, int>> top_word(const map<string, int>&freq, int n){
         temp_v.push_back({it->first,it->second});
     }
     //登場回数を元に降順にソート、同じ場合は辞書順で小さい方を上にする。
-    sort(temp_v.begin(),temp_v.end(),[](pair<string,int>& a, pair<string,int>& b){
+    sort(temp_v.begin(),temp_v.end(),[](const pair<string,int>& a, const pair<string,int>& b){
         //等しいなら辞書順で小さい方を前に
         if(a.second == b.second){
             return a.first < b.first;
