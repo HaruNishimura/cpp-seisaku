@@ -13,13 +13,13 @@ void print_usage() {
 //入力ちが正しいか判定する関数
 bool parse_args(int argc, char* argv[], string& file_name, int& n){
     //出現数何位まで表示するか(初期値 = 10)
-    int _N = 10;
+    int parsed_n = 10;
     //入力ファイルが幾つ存在するか。
     int file_cnt = 0;
     //オプションが幾つ存在するか。
     int option_cnt = 0;
     //ファイル名
-    string _file_name;
+    string parsed_file;
     //全ての引数を走査
     for(int i = 1; i < argc; i++){
         //入力をstringで受け取る。
@@ -32,11 +32,11 @@ bool parse_args(int argc, char* argv[], string& file_name, int& n){
                 try{
                     string next_arg = argv[++i];
                     size_t pos;
-                    _N = stoi(next_arg,&pos);
+                    parsed_n = stoi(next_arg,&pos);
                     //文字などを含んでいる場合は例外をなげる。
                     if(pos != next_arg.size()) throw invalid_argument("無効な値を含んだ引数です。");
                     //Nが１以下の場合も例外
-                    if(_N < 1) throw invalid_argument("無効な値です。");
+                    if(parsed_n < 1) throw invalid_argument("無効な値です。");
                     //オプションの数をカウント
                     option_cnt++;
                 }catch(exception& e){
@@ -47,14 +47,14 @@ bool parse_args(int argc, char* argv[], string& file_name, int& n){
         }
         //オプションでないなら、ファイル名として扱う。
         else{
-            _file_name = arg;
+            parsed_file = arg;
             file_cnt++;
         }
     }
     //入力ファイルが一つで、オプションが１以下か
     if(file_cnt == 1 && option_cnt <= 1){
-        file_name = _file_name;
-        n = _N;
+        file_name = parsed_file;
+        n = parsed_n;
         return true;
     }else{
         return false;
