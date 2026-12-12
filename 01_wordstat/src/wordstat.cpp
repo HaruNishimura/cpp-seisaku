@@ -65,7 +65,7 @@ bool parse_args(int argc, char* argv[], string& file_name, int& n){
 struct Stats
 {
     long long lines = 0;
-    long long chras = 0;
+    long long chars = 0;
     long long words = 0;
     map<string,int> freq;
 };
@@ -74,7 +74,7 @@ struct Stats
 Stats count_file(ifstream& fin){
     //集計データを定義
     long long lines = 0;
-    long long chras = 0;
+    long long chars = 0;
     long long words = 0;
     map<string,int> freq;
 
@@ -92,7 +92,7 @@ Stats count_file(ifstream& fin){
     };
 
     while(fin.get(c)){
-        chras++;
+        chars++;
         //改行文字なら、行数加算
         if(c == '\n') lines++;
         //小文字ならそのまま加算。
@@ -105,7 +105,7 @@ Stats count_file(ifstream& fin){
     //未登録のwordがあれば登録
     word_register();
     //構造体を作って返す。
-    return {lines,chras,words,freq};
+    return {lines,chars,words,freq};
 }
 
 int main(int argc, char* argv[]) {
@@ -126,7 +126,7 @@ int main(int argc, char* argv[]) {
     Stats result = count_file(fin);
 
     cout << "lines: " << result.lines << endl;
-    cout << "chars: " << result.chras << endl;
+    cout << "chars: " << result.chars << endl;
     cout << "words: " << result.words << endl;
     return 0;
 }
