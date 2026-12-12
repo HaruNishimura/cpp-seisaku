@@ -1,3 +1,4 @@
 lines: 0
 chars: 0
 words: 0
+top 3:

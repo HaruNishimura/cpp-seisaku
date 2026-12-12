@@ -108,6 +108,30 @@ Stats count_file(ifstream& fin){
     return {lines,chars,words,freq};
 }
 
+//単語のリストを並べ替えて、出現回数が多い順にする。
+vector<pair<string, int>> top_word(const map<string, int>&freq, int n){
+    //mapをvectorに詰め替える、sortするため
+    vector<pair<string,int>> temp_v;
+    for(auto it = freq.begin(); it != freq.end();it++){
+        temp_v.push_back({it->first,it->second});
+    }
+    //登場回数を元に降順にソート、同じ場合は辞書順で小さい方を上にする。
+    sort(temp_v.begin(),temp_v.end(),[](pair<string,int>& a, pair<string,int>& b){
+        //等しいなら辞書順で小さい方を前に
+        if(a.second == b.second){
+            return a.first < b.first;
+        }else{
+            return a.second > b.second;
+        }
+    });
+    //上位N個分をリザルトコンテナに入れて返す
+    vector<pair<string,int>> result;
+    for(int i = 0; i < n && i < temp_v.size(); i++){
+        result.push_back(temp_v[i]);
+    }
+    return result;
+}
+
 int main(int argc, char* argv[]) {
     int N = 10;
     string file_name;
@@ -124,9 +148,17 @@ int main(int argc, char* argv[]) {
     }
 
     Stats result = count_file(fin);
+    //出現回数の上位N単語を取得する
+    auto top_words = top_word(result.freq,N);
 
     cout << "lines: " << result.lines << endl;
     cout << "chars: " << result.chars << endl;
     cout << "words: " << result.words << endl;
+    //上位N文字を表示する。
+    cout << "top " << N << ":" << endl;
+    //top_words の型は、vector<pair<string,int>>
+    for(auto word : top_words){
+        cout << word.first << " " << word.second << endl;
+    }
     return 0;
 }

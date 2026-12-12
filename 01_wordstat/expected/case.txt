@@ -1,3 +1,5 @@
 lines: 1
 chars: 12
 words: 3
+top 3:
+go 3
